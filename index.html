@@ -292,8 +292,10 @@ function bindSession(){
   set("seekforward", null);
   set("seekto", null);
   set("skipad", null);
-  // No setPositionState: on iOS a declared duration makes the forward button
-  // look like "end of track" and it greys out.
+  // A live stream has no duration, and iOS then treats "next" as the end of the
+  // queue and greys the forward button. Declaring a long dummy duration keeps it
+  // active; seeking stays disabled because the seek handlers above are cleared.
+  try { navigator.mediaSession.setPositionState({duration: 36000, position: 1, playbackRate: 1}); } catch(e){}
 }
 function updateSession(){
   if (!("mediaSession" in navigator)) return;
