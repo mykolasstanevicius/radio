@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eteris</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Eteris">
+<meta name="theme-color" content="#12302F">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEWElEQVR42u3dwXHbMBBAURnDClRBOkiacxVu0hW4hhwyk/EhE4kisNgF3h8fLRFYfi5AYkG93X/9vAH/ogkByAFygBwgB8gBcoAcIAfIAXIA5AA5QA6QA+QAOUAOkAPkADkAcoAcIAfIAXKAHCAHyAFygBwAOUAOkAPkQATHnt3+fL+f/ciPj6/dovS2wwvjXlCBLsvKMciG3VxZSo4pTixsyQpyJHFiPUtqy5FWizUUKSlHCScWsKSYHEW1KKpIGTkW0KKcIgXkGKHFC+cmSTPI0f+UdD8NaRu2hRzXox8W90JNLS/HlVhPj3LpxmeX4+XgporsGr3IJcd6i6Wle5RFjrXX0Iv2LoUcZ2NX9IF0uW7Ol+NUyBZY8CzU38lyPB+pxaolSnR8mhy7JYyKEZgjx7YJo1YomnDciqzAxS89RmeOPGakyuo5L5hQOZ4MwaD+d7zy5rYwzI84OWb1fGg2ntXaGD+OVUtgYkbov0fp1fIfH195ypqCMsczHe4S3+mRDetFQPKIkCOmq6nqCGO6M9qP4XIEdHLVfSvT/WjMSFsh9kxkhna/1b22Pt/v+UvSLzZy2YW3h0G5aEaYmpHHio/kBDnG9Wf6hTilAVP8GCJHNjNSPXIt5Mehkup6GjjVsM/3e5UFxf6ZY5Dg+asfAloYnDyi5Ri9D7HWvpXu0Ugtx0Qziu5byexHy7z+WbcsaGIJT8cvbAu8dCDn/G6B/nYbVqYMKCWm/YM6EjC4tK0CmjaF5FwHaAnTxkpmjPPj/9/ZxbYmZ8gfA+ccwWmjrxnVDzd05nHUShvxK2ff//n60R+WiKZ6uN7y3M4FmHGxuqJLBcnDXuR5InxUqdycXvzRseI8rMT8Yh5qVdJGQn2TfPO45NEWnmoE1BG+fIi+g8sgb9r1w//5yzagRN4WpipB+n5eki7Z91p5ym/G0KaeDWNf4Y71lsFmPUqaexdapoa0SmXQw6PEvAUwsn5n31+H7D7Jf6FKtFCJaOHMMWK5LmyDXcfGT1StrTE5CHutReQ+qOmrcUnfQ9r9AdqUt6xc7MX04enIs5Y97hIZEeWhj8CTzFqS/qRGxwLdoYHuePSEM9nFfzo0INwZ2uBWNnp/wJMfT/UWL3IEXfTdXwZXjrbqqe247Hlx4KibV9ptywHl7Am74oc5R6V74Ncu5bN3EwsMRsdKeeKZs36xhvTUiszN2srCr3/Z9rccVp5zDJ0YrnrjurUcIAfIkWPrCjkgcwDkADlADpAD5LiVqMrc5Am6zAFygBwBY4FVWX7sbsaOw8qVs7tbpfGOc47XzvGGNeibTkjPnuk9dyfse7fy/Pnedt/KXjWkt2E7/ckBwwpADpAD5AA5QA6QA+QAOUAOkAPkAMgBcoAcIAfIAXKAHCAHyAFyAOQAOUAOkAPkADlADpAD5AA5AHKAHCAHyAFygBwgB8gBcoAcIAdADpAD5AA5QA6QA+QAOUAOkAMgB8iBy/wGG9NnQ7UZ1rEAAAAASUVORK5CYII=">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEWElEQVR42u3dwXHbMBBAURnDClRBOkiacxVu0hW4hhwyk/EhE4kisNgF3h8fLRFYfi5AYkG93X/9vAH/ogkByAFygBwgB8gBcoAcIAfIAXIA5AA5QA6QA+QAOUAOkAPkADkAcoAcIAfIAXKAHCAHyAFygBwAOUAOkAPkQATHnt3+fL+f/ciPj6/dovS2wwvjXlCBLsvKMciG3VxZSo4pTixsyQpyJHFiPUtqy5FWizUUKSlHCScWsKSYHEW1KKpIGTkW0KKcIgXkGKHFC+cmSTPI0f+UdD8NaRu2hRzXox8W90JNLS/HlVhPj3LpxmeX4+XgporsGr3IJcd6i6Wle5RFjrXX0Iv2LoUcZ2NX9IF0uW7Ol+NUyBZY8CzU38lyPB+pxaolSnR8mhy7JYyKEZgjx7YJo1YomnDciqzAxS89RmeOPGakyuo5L5hQOZ4MwaD+d7zy5rYwzI84OWb1fGg2ntXaGD+OVUtgYkbov0fp1fIfH195ypqCMsczHe4S3+mRDetFQPKIkCOmq6nqCGO6M9qP4XIEdHLVfSvT/WjMSFsh9kxkhna/1b22Pt/v+UvSLzZy2YW3h0G5aEaYmpHHio/kBDnG9Wf6hTilAVP8GCJHNjNSPXIt5Mehkup6GjjVsM/3e5UFxf6ZY5Dg+asfAloYnDyi5Ri9D7HWvpXu0Ugtx0Qziu5byexHy7z+WbcsaGIJT8cvbAu8dCDn/G6B/nYbVqYMKCWm/YM6EjC4tK0CmjaF5FwHaAnTxkpmjPPj/9/ZxbYmZ8gfA+ccwWmjrxnVDzd05nHUShvxK2ff//n60R+WiKZ6uN7y3M4FmHGxuqJLBcnDXuR5InxUqdycXvzRseI8rMT8Yh5qVdJGQn2TfPO45NEWnmoE1BG+fIi+g8sgb9r1w//5yzagRN4WpipB+n5eki7Z91p5ym/G0KaeDWNf4Y71lsFmPUqaexdapoa0SmXQw6PEvAUwsn5n31+H7D7Jf6FKtFCJaOHMMWK5LmyDXcfGT1StrTE5CHutReQ+qOmrcUnfQ9r9AdqUt6xc7MX04enIs5Y97hIZEeWhj8CTzFqS/qRGxwLdoYHuePSEM9nFfzo0INwZ2uBWNnp/wJMfT/UWL3IEXfTdXwZXjrbqqe247Hlx4KibV9ptywHl7Am74oc5R6V74Ncu5bN3EwsMRsdKeeKZs36xhvTUiszN2srCr3/Z9rccVp5zDJ0YrnrjurUcIAfIkWPrCjkgcwDkADlADpAD5LiVqMrc5Am6zAFygBwBY4FVWX7sbsaOw8qVs7tbpfGOc47XzvGGNeibTkjPnuk9dyfse7fy/Pnedt/KXjWkt2E7/ckBwwpADpAD5AA5QA6QA+QAOUAOkAPkAMgBcoAcIAfIAXKAHCAHyAFyAOQAOUAOkAPkADlADpAD5AA5AHKAHCAHyAFygBwgB8gBcoAcIAdADpAD5AA5QA6QA+QAOUAOkAMgB8iBy/wGG9NnQ7UZ1rEAAAAASUVORK5CYII=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap">
+<style>
+  :root{
+    --ground:#12302F;
+    --ground-2:#1A3D3B;
+    --ink:#F1EADB;
+    --ink-dim:#A9BDB8;
+    --signal:#F2A541;
+    --danger:#FF8F7A;
+    --display:"Bricolage Grotesque", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+    --body:-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--ground); color:var(--ink);
+    font:16px/1.4 var(--body);
+    -webkit-tap-highlight-color:transparent;
+    -webkit-user-select:none; user-select:none;
+  }
+  .app{
+    max-width:520px; margin:0 auto; min-height:100%;
+    padding: calc(env(safe-area-inset-top,0px) + 14px) 16px calc(env(safe-area-inset-bottom,0px) + 20px);
+    display:flex; flex-direction:column; gap:18px;
+  }
+  header{display:flex; align-items:baseline; justify-content:space-between; gap:12px}
+  .brand{font:800 20px/1 var(--display); letter-spacing:.01em}
+  .brand span{color:var(--signal)}
+  .count{font-size:13px; color:var(--ink-dim); font-variant-numeric:tabular-nums; letter-spacing:.06em; text-transform:uppercase}
+
+  .now{
+    background:var(--st, var(--ground-2)); color:#fff;
+    border-radius:26px; padding:22px 22px 20px;
+    display:flex; flex-direction:column; gap:16px;
+    transition:background-color .35s ease;
+    position:relative; overflow:hidden;
+  }
+  .now::after{
+    content:""; position:absolute; inset:auto 0 0 0; height:26px; opacity:.22;
+    background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 14px);
+    -webkit-mask:linear-gradient(to top,#000,transparent);
+            mask:linear-gradient(to top,#000,transparent);
+    pointer-events:none;
+  }
+  .now-top{display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:13px; letter-spacing:.08em; text-transform:uppercase}
+  .status{display:flex; align-items:center; gap:8px; opacity:.92}
+  .dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.45)}
+  .playing .dot{background:#fff; animation:pulse 1.6s ease-in-out infinite}
+  .loading .dot{background:#fff; animation:pulse .5s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.25}}
+  .freq{font-variant-numeric:tabular-nums; opacity:.85}
+  .name{font:800 clamp(32px,10.5vw,50px)/1 var(--display); letter-spacing:-.015em; text-wrap:balance; margin:0; min-height:2em; display:flex; align-items:flex-end}
+  .track{
+    display:flex; align-items:center; gap:9px; font:700 17px/1.3 var(--display);
+    min-height:1.3em; margin-top:-4px;
+  }
+  .track .eq{display:inline-flex; align-items:flex-end; gap:2px; height:14px; flex:0 0 auto}
+  .track .eq i{width:3px; background:currentColor; border-radius:1px; animation:eq 1s ease-in-out infinite}
+  .track .eq i:nth-child(1){height:60%; animation-delay:-.2s}
+  .track .eq i:nth-child(2){height:100%; animation-delay:-.6s}
+  .track .eq i:nth-child(3){height:45%; animation-delay:-.4s}
+  @keyframes eq{50%{transform:scaleY(.35)}}
+  .track span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .r-track{font-size:13px;color:var(--ink-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tag{font-size:15px; opacity:.88; margin-top:-6px}
+  .msg{font-size:14px; background:rgba(0,0,0,.28); border-radius:12px; padding:9px 12px}
+
+  .controls{display:grid; grid-template-columns:1fr 1.35fr 1fr; gap:12px; align-items:center}
+  .btn{
+    appearance:none; border:0; cursor:pointer; color:inherit; font:inherit;
+    display:grid; place-items:center; height:72px; border-radius:20px;
+    background:rgba(0,0,0,.22);
+  }
+  .btn:active{transform:scale(.96)}
+  .btn.main{height:88px; background:#fff; color:var(--st, var(--ground))}
+  .btn svg{width:34px;height:34px;fill:currentColor}
+  .btn.main svg{width:42px;height:42px}
+  .btn:focus-visible,.row:focus-visible{outline:3px solid var(--signal); outline-offset:3px}
+
+  .list{display:flex; flex-direction:column; gap:2px; margin:0; padding:0; list-style:none}
+  .row{
+    appearance:none; border:0; background:transparent; color:var(--ink); font:inherit; text-align:left; cursor:pointer;
+    width:100%; display:grid; grid-template-columns:44px 1fr auto; gap:14px; align-items:center;
+    padding:10px; border-radius:16px;
+  }
+  .row:active,.row.on{background:var(--ground-2)}
+  .badge{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 15px/1 var(--display);color:#fff;background:var(--c)}
+  .r-name{font:700 18px/1.15 var(--display)}
+  .r-sub{font-size:13px;color:var(--ink-dim)}
+  .r-state{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--signal)}
+  .r-state.err{color:var(--danger)}
+  footer{font-size:13px;color:var(--ink-dim);text-align:center;margin-top:auto;padding-top:6px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">Eteris<span>.</span></div>
+    <div class="count" id="count">1 / 8</div>
+  </header>
+
+  <section class="now" id="now" aria-live="polite">
+    <div class="now-top">
+      <div class="status"><span class="dot"></span><span id="status">Ready</span></div>
+      <div class="freq" id="freq"></div>
+    </div>
+    <h1 class="name" id="name">LRT Opus</h1>
+    <div class="track" id="track"></div>
+    <div class="tag" id="tag"></div>
+    <div class="msg" id="msg" hidden></div>
+    <div class="controls">
+      <button class="btn" id="prev" aria-label="Previous station"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+      <button class="btn main" id="play" aria-label="Play"><svg viewBox="0 0 24 24" id="playIcon"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+      <button class="btn" id="next" aria-label="Next station"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+    </div>
+  </section>
+
+  <ul class="list" id="list"></ul>
+
+  <footer>AirPods, lock screen and steering-wheel buttons: next and previous switch stations.</footer>
+</div>
+
+<audio id="audio" preload="none" playsinline></audio>
+
+<script>
+/* First address is tried first; the rest are backups. All checked 5 Dec 2026. */
+const STATIONS = [
+  { name:"LRT Opus", short:"OP", freq:"LRT", tag:"Alternative, electronic, indie", color:"#6D3FD1",
+    urls:["https://stream-live.lrt.lt/opus/master.m3u8","https://lrt-cast.lrt.lt/lrt_opus"] },
+  { name:"Neringa FM", short:"NE", freq:"89.8 FM", tag:"Klaipėda", color:"#1F7FC4",
+    urls:["https://cast5.my-control-panel.com/proxy/mbadvent/neringafmnew_live"],
+    meta:{ kind:"text", url:"https://neringafm.lt/radio-metadata/metadata.php" } },
+  { name:"Power Hit Radio", short:"PH", freq:"95.9 FM", tag:"Didžiausi hitai", color:"#D8264A",
+    urls:["https://stream.rcs.revma.com/f31w7e0fveuvv","https://stream.powerhitradio.lt/PHR_AAC","https://ice1.powerhitradio.lt/PHR_AAC"] },
+  { name:"Power Gold", short:"PG", freq:"Power Hit", tag:"Aukso hitai", color:"#B98A12",
+    urls:["https://stream.rcs.revma.com/asdpz3qfbhuvv","https://stream.powerhitradio.lt/PHR_GOLD_AAC"] },
+  { name:"Radio Vilnius", short:"RV", freq:"Vilnius", tag:"Sostinės ritmu", color:"#2E8B6E",
+    urls:["https://transliacija.audiomastering.lt/radiovilnius-mp3"],
+    meta:{ kind:"icecast", url:"https://transliacija.audiomastering.lt/status-json.xsl", mount:"/radiovilnius-mp3" } },
+  { name:"Start FM", short:"ST", freq:"94.2 FM", tag:"Vilniaus universiteto radijas", color:"#E0562B",
+    urls:["https://eteris.startfm.lt/startfm.mp3"],
+    meta:{ kind:"icecast", url:"https://eteris.startfm.lt/status-json.xsl", mount:"/startfm.mp3" } },
+  { name:"Palanga Street Radio", short:"PS", freq:"Palanga", tag:"Pajūrio gatvės radijas", color:"#0F9AA8",
+    urls:["https://stream.palanga.live:8443/palanga128.mp3","https://stream.palanga.live/palanga128.mp3"] },
+  { name:"European Hit Radio", short:"EHR", freq:"99.7 FM", tag:"Europos hitai", color:"#2748C9",
+    urls:["https://stream.ehr.lt:8443/ehr"],
+    meta:{ kind:"icecast", url:"https://stream.ehr.lt:8443/status-json.xsl", mount:"/ehr" } },
+];
+
+const $ = id => document.getElementById(id);
+const audio = $("audio");
+let idx = 0, urlIdx = 0, wantPlay = false, pausedAt = 0, lastLoad = 0, stallTimer = null;
+const failed = new Set();
+
+try { const s = +localStorage.getItem("eteris.station"); if (s >= 0 && s < STATIONS.length) idx = s; } catch(e){}
+
+/* Lock screen / CarPlay artwork */
+function art(st){
+  const c = document.createElement("canvas"); c.width = c.height = 512;
+  const g = c.getContext("2d");
+  g.fillStyle = st.color; g.fillRect(0,0,512,512);
+  g.fillStyle = "rgba(255,255,255,.18)";
+  for (let x=24; x<512; x+=28) g.fillRect(x, 440, 5, x%140<10?52:30);
+  g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.font = (st.short.length>2?"800 170px ":"800 210px ") + "system-ui, sans-serif";
+  g.fillText(st.short, 256, 240);
+  try { return c.toDataURL("image/png"); } catch(e){ return ""; }
+}
+STATIONS.forEach(s => s.art = art(s));
+
+/* ---------- Now playing ----------
+   Only some stations publish their current track in a way a web app may read.
+   The rest (LRT Opus, Power Hit, Power Gold, Palanga) simply show no track. */
+let nowText = "", metaTimer = null, metaSeq = 0;
+
+function clean(s){
+  if (!s) return "";
+  s = String(s).replace(/\uFEFF/g, "").trim();
+  if (/[ÂÃ]/.test(s)) { try { s = decodeURIComponent(escape(s)); } catch(e){} }  // repair double-encoded UTF-8
+  s = s.replace(/\s+/g, " ")
+       .replace(/\s*\/\s*\d{4}\.\d{1,2}\s*\/\s*$/, "")   // EHR's "/2026.11/" date tag
+       .trim();
+  if (/^(unknown|undefined|null|-|n\/a)$/i.test(s)) return "";
+  return s;
+}
+async function grab(st){
+  const m = st.meta; if (!m) return "";
+  const ctl = new AbortController();
+  const stop = setTimeout(()=>ctl.abort(), 7000);
+  try {
+    const r = await fetch(m.url, {cache:"no-store", signal:ctl.signal});
+    if (!r.ok) return "";
+    if (m.kind === "text"){
+      const buf = await r.arrayBuffer();
+      return clean(new TextDecoder("utf-8").decode(buf));
+    }
+    const j = await r.json();
+    let src = j && j.icestats && j.icestats.source; if (!src) return "";
+    if (!Array.isArray(src)) src = [src];
+    const hit = src.find(s => s.listenurl && s.listenurl.indexOf(m.mount) !== -1) || {};
+    return clean(hit.yp_currently_playing || hit.title);
+  } catch(e){ return ""; }
+  finally { clearTimeout(stop); }
+}
+function paintTrack(){
+  const el = $("track");
+  if (!nowText){ el.innerHTML = ""; return; }
+  el.innerHTML = '<span class="eq"><i></i><i></i><i></i></span><span></span>';
+  el.lastChild.textContent = nowText;
+}
+async function refreshMeta(){
+  const seq = ++metaSeq, here = idx;
+  const txt = await grab(STATIONS[here]);
+  if (seq !== metaSeq || here !== idx) return;      // station changed meanwhile
+  if (txt === nowText) return;
+  nowText = txt; paintTrack(); renderList(); updateSession();
+}
+function startMeta(){
+  clearInterval(metaTimer);
+  nowText = ""; paintTrack();
+  if (!STATIONS[idx].meta) { renderList(); updateSession(); return; }
+  refreshMeta();
+  metaTimer = setInterval(()=>{ if (!document.hidden) refreshMeta(); }, 20000);
+}
+document.addEventListener("visibilitychange", ()=>{ if (!document.hidden) refreshMeta(); });
+
+function renderList(){
+  $("list").innerHTML = STATIONS.map((s,i)=>
+    '<li><button class="row' + (i===idx?" on":"") + '" data-i="' + i + '">' +
+    '<span class="badge" style="--c:' + s.color + '">' + s.short + '</span>' +
+    '<span><div class="r-name">' + s.name + '</div><div class="' + (i===idx && nowText ? "r-track" : "r-sub") + '">' +
+      (i===idx && nowText ? nowText : s.freq + ' · ' + s.tag) + '</div></span>' +
+    '<span class="r-state' + (failed.has(i)?" err":"") + '">' +
+      (failed.has(i) ? "Not working" : (i===idx && wantPlay ? "On air" : "")) +
+    '</span></button></li>').join("");
+}
+function setStatus(text, cls){
+  $("status").textContent = text;
+  const n = $("now"); n.classList.remove("playing","loading"); if (cls) n.classList.add(cls);
+}
+function showMsg(t){ const m = $("msg"); m.hidden = !t; m.textContent = t || ""; }
+function renderNow(){
+  const s = STATIONS[idx];
+  $("now").style.setProperty("--st", s.color);
+  document.documentElement.style.setProperty("--st", s.color);
+  $("name").textContent = s.name;
+  $("tag").textContent = s.tag;
+  $("freq").textContent = s.freq;
+  $("count").textContent = (idx+1) + " / " + STATIONS.length;
+  $("playIcon").innerHTML = wantPlay
+    ? '<path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/>'
+    : '<path d="M7 4.5v15l13-7.5z"/>';
+  $("play").setAttribute("aria-label", wantPlay ? "Pause" : "Play");
+  renderList();
+}
+
+/* Lock screen, AirPods, steering-wheel buttons */
+function updateSession(){
+  if (!("mediaSession" in navigator)) return;
+  const s = STATIONS[idx];
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: nowText || s.name,
+    artist: nowText ? s.name : s.tag,
+    album: "Eteris",
+    artwork: s.art ? [{src:s.art, sizes:"512x512", type:"image/png"}] : []
+  });
+  navigator.mediaSession.playbackState = wantPlay ? "playing" : "paused";
+}
+if ("mediaSession" in navigator){
+  const set = (a,f)=>{ try{ navigator.mediaSession.setActionHandler(a,f); }catch(e){} };
+  set("play", ()=>play());
+  set("pause", ()=>pause());
+  set("stop", ()=>pause());
+  set("nexttrack", ()=>step(1));
+  set("previoustrack", ()=>step(-1));
+  set("seekbackward", null); set("seekforward", null); set("seekto", null);
+}
+
+function load(){
+  clearTimeout(stallTimer); lastLoad = Date.now();
+  audio.src = STATIONS[idx].urls[urlIdx];
+  audio.load();
+}
+function armStall(){
+  clearTimeout(stallTimer);
+  stallTimer = setTimeout(()=>{ if (wantPlay && (audio.paused || audio.readyState < 3)) fallback(); }, 12000);
+}
+function tryPlay(){
+  setStatus("Connecting…","loading");
+  const p = audio.play();
+  if (p && p.catch) p.catch(err=>{
+    if (err && err.name === "NotAllowedError"){ wantPlay = false; setStatus("Tap ▶",""); renderNow(); updateSession(); }
+  });
+  armStall();
+}
+function fallback(){
+  const s = STATIONS[idx];
+  if (urlIdx < s.urls.length-1){ urlIdx++; load(); tryPlay(); return; }
+  failed.add(idx);
+  setStatus("No signal","");
+  showMsg(s.name + " isn't responding right now. Press next for another station, or ▶ to try again.");
+  wantPlay = false; renderNow(); updateSession();
+}
+function play(){
+  wantPlay = true; showMsg("");
+  const stale = !audio.src || audio.error || (pausedAt && Date.now()-pausedAt > 20000);
+  if (stale){ urlIdx = 0; failed.delete(idx); load(); }   // rejoin live
+  tryPlay(); renderNow(); updateSession();
+}
+function pause(){
+  wantPlay = false; pausedAt = Date.now(); clearTimeout(stallTimer);
+  audio.pause(); setStatus("Paused",""); renderNow(); updateSession();
+}
+function select(i, autoplay){
+  idx = (i + STATIONS.length) % STATIONS.length; urlIdx = 0; pausedAt = 0;
+  failed.delete(idx); showMsg("");
+  try { localStorage.setItem("eteris.station", idx); } catch(e){}
+  load(); renderNow(); startMeta();
+  if (autoplay){ wantPlay = true; tryPlay(); renderNow(); updateSession(); }
+  else setStatus("Ready","");
+}
+function step(d){ select(idx + d, true); }
+
+audio.addEventListener("playing", ()=>{ clearTimeout(stallTimer); setStatus("On air","playing"); failed.delete(idx); renderList(); updateSession(); refreshMeta(); });
+audio.addEventListener("waiting", ()=>{ if (wantPlay){ setStatus("Connecting…","loading"); armStall(); } });
+audio.addEventListener("error", ()=>{ if (wantPlay) fallback(); });
+audio.addEventListener("pause", ()=>{
+  if (wantPlay && !audio.ended && Date.now()-lastLoad > 4000){   // paused by the system, e.g. a call
+    wantPlay = false; pausedAt = Date.now(); setStatus("Paused",""); renderNow(); updateSession();
+  }
+});
+audio.addEventListener("ended", ()=>{ if (wantPlay){ load(); tryPlay(); } });
+
+$("play").onclick = ()=> wantPlay ? pause() : play();
+$("next").onclick = ()=> step(1);
+$("prev").onclick = ()=> step(-1);
+$("list").addEventListener("click", e=>{
+  const b = e.target.closest(".row"); if (!b) return;
+  const i = +b.dataset.i;
+  if (i === idx && wantPlay) return;
+  select(i, true);
+});
+document.addEventListener("keydown", e=>{
+  if (e.key === "ArrowRight"){ step(1); }
+  else if (e.key === "ArrowLeft"){ step(-1); }
+  else if (e.key === " " || e.code === "Space"){ e.preventDefault(); wantPlay ? pause() : play(); }
+});
+
+load(); renderNow(); startMeta();
+</script>
+</body>
+</html>
