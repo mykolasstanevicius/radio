@@ -277,39 +277,39 @@ function renderNow(){
 }
 
 /* Lock screen, AirPods, steering-wheel buttons.
-   iOS rebuilds its Now Playing session when playback starts, so the handlers are
-   re-registered after every start; the seek handlers are explicitly cleared,
-   otherwise iOS fills the slots with its own 10-second skip buttons. */
-function bindSession(){
+   Applied in exactly this order, because iOS is picky:
+     clear everything -> play/pause -> next/previous -> position state -> metadata -> state.
+   A live stream has no duration; without a declared one iOS treats "next" as the
+   end of the queue and greys the forward arrow. iOS also drops the declared
+   duration when the element reports an endless stream, so this is re-applied
+   after playback starts and every few seconds while playing. */
+function applySession(){
   if (!("mediaSession" in navigator)) return;
-  const set = (a,f)=>{ try{ navigator.mediaSession.setActionHandler(a,f); }catch(e){} };
-  set("nexttrack", ()=>step(1));
-  set("previoustrack", ()=>step(-1));
+  const ms = navigator.mediaSession;
+  const set = (a,f)=>{ try{ ms.setActionHandler(a,f); }catch(e){} };
+  ["play","pause","stop","nexttrack","previoustrack","seekbackward","seekforward","seekto","skipad"]
+    .forEach(a => set(a, null));
   set("play", ()=>play());
   set("pause", ()=>pause());
-  set("stop", null);
-  set("seekbackward", null);
-  set("seekforward", null);
-  set("seekto", null);
-  set("skipad", null);
-  // A live stream has no duration, and iOS then treats "next" as the end of the
-  // queue and greys the forward button. Declaring a long dummy duration keeps it
-  // active; seeking stays disabled because the seek handlers above are cleared.
-  try { navigator.mediaSession.setPositionState({duration: 36000, position: 1, playbackRate: 1}); } catch(e){}
-}
-function updateSession(){
-  if (!("mediaSession" in navigator)) return;
+  set("nexttrack", ()=>step(1));
+  set("previoustrack", ()=>step(-1));
+  try { ms.setPositionState({duration: 36000, position: 1, playbackRate: 1}); } catch(e){}
   const s = STATIONS[idx];
-  navigator.mediaSession.metadata = new MediaMetadata({
+  ms.metadata = new MediaMetadata({
     title: nowText || s.name,
     artist: nowText ? s.name : s.tag,
     album: "Eteris",
     artwork: s.art ? [{src:s.art, sizes:"512x512", type:"image/png"}] : []
   });
-  navigator.mediaSession.playbackState = wantPlay ? "playing" : "paused";
-  bindSession();
+  ms.playbackState = wantPlay ? "playing" : "paused";
 }
-bindSession();
+const updateSession = applySession;
+let sessionTimer = null;
+function keepSession(){
+  clearInterval(sessionTimer);
+  sessionTimer = setInterval(()=>{ if (wantPlay && !audio.paused) applySession(); }, 8000);
+}
+applySession();
 
 function load(){
   clearTimeout(stallTimer); lastLoad = Date.now();
@@ -364,9 +364,11 @@ function step(d){ select(idx + d, true); }
 audio.addEventListener("playing", ()=>{
   clearTimeout(stallTimer); setStatus("On air","playing"); failed.delete(idx);
   renderList(); updateSession(); refreshMeta();
-  [300, 1200, 3000, 6000].forEach(ms => setTimeout(bindSession, ms));   // iOS builds its session in stages
+  [300, 1200, 3000, 6000].forEach(ms => setTimeout(applySession, ms));   // iOS builds its panel in stages
+  keepSession();
 });
-audio.addEventListener("loadedmetadata", bindSession);
+audio.addEventListener("loadedmetadata", applySession);
+audio.addEventListener("durationchange", applySession);
 audio.addEventListener("waiting", ()=>{ if (wantPlay){ setStatus("Connecting…","loading"); armStall(); } });
 audio.addEventListener("error", ()=>{ if (wantPlay) fallback(); });
 audio.addEventListener("pause", ()=>{
