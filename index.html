@@ -151,8 +151,7 @@ const STATIONS = [
     urls:["https://stream.rcs.revma.com/f31w7e0fveuvv","https://stream.powerhitradio.lt/PHR_AAC","https://ice1.powerhitradio.lt/PHR_AAC"],
     meta:{ kind:"relay", key:"ph" } },
   { name:"Power Gold", short:"PG", freq:"Power Hit", tag:"Aukso hitai", color:"#B98A12",
-    urls:["https://stream.rcs.revma.com/asdpz3qfbhuvv","https://stream.powerhitradio.lt/PHR_GOLD_AAC"],
-    meta:{ kind:"relay", key:"pg" } },
+    urls:["https://stream.rcs.revma.com/asdpz3qfbhuvv","https://stream.powerhitradio.lt/PHR_GOLD_AAC"] },
   { name:"Radio Vilnius", short:"RV", freq:"Vilnius", tag:"Sostinės ritmu", color:"#2E8B6E",
     urls:["https://transliacija.audiomastering.lt/radiovilnius-mp3"],
     meta:{ kind:"icecast", url:"https://transliacija.audiomastering.lt/status-json.xsl", mount:"/radiovilnius-mp3" } },
@@ -284,16 +283,17 @@ function renderNow(){
 function bindSession(){
   if (!("mediaSession" in navigator)) return;
   const set = (a,f)=>{ try{ navigator.mediaSession.setActionHandler(a,f); }catch(e){} };
+  set("nexttrack", ()=>step(1));
+  set("previoustrack", ()=>step(-1));
   set("play", ()=>play());
   set("pause", ()=>pause());
   set("stop", null);
-  set("previoustrack", ()=>step(-1));
-  set("nexttrack", ()=>step(1));
   set("seekbackward", null);
   set("seekforward", null);
   set("seekto", null);
   set("skipad", null);
-  try { navigator.mediaSession.setPositionState({duration:0, position:0, playbackRate:1}); } catch(e){}
+  // No setPositionState: on iOS a declared duration makes the forward button
+  // look like "end of track" and it greys out.
 }
 function updateSession(){
   if (!("mediaSession" in navigator)) return;
@@ -362,8 +362,9 @@ function step(d){ select(idx + d, true); }
 audio.addEventListener("playing", ()=>{
   clearTimeout(stallTimer); setStatus("On air","playing"); failed.delete(idx);
   renderList(); updateSession(); refreshMeta();
-  setTimeout(bindSession, 400); setTimeout(bindSession, 1800);   // iOS sets its session up a moment later
+  [300, 1200, 3000, 6000].forEach(ms => setTimeout(bindSession, ms));   // iOS builds its session in stages
 });
+audio.addEventListener("loadedmetadata", bindSession);
 audio.addEventListener("waiting", ()=>{ if (wantPlay){ setStatus("Connecting…","loading"); armStall(); } });
 audio.addEventListener("error", ()=>{ if (wantPlay) fallback(); });
 audio.addEventListener("pause", ()=>{
